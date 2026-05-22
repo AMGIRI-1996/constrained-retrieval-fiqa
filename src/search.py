@@ -21,6 +21,7 @@ from src.index.build import build_bm25, build_dense
 from src.retrieval.base import Retriever
 from src.retrieval.bm25 import BM25Retriever
 from src.retrieval.dense import DenseRetriever, _embedding_cache_path
+from src.retrieval.hybrid import HybridRetriever
 
 
 def _load_or_build_bm25(dataset: FiqaDataset, stem: bool = True) -> Retriever:
@@ -61,6 +62,11 @@ def main(query: str, top_k: int, retriever: str) -> None:
         ret = _load_or_build_bm25(dataset)
     elif retriever == "dense":
         ret = _load_or_build_dense(dataset)
+    elif retriever == "hybrid":
+        ret = HybridRetriever(
+            bm25=_load_or_build_bm25(dataset),
+            dense=_load_or_build_dense(dataset),
+        )
     else:
         click.echo(f"retriever={retriever} not yet wired into CLI", err=True)
         sys.exit(2)

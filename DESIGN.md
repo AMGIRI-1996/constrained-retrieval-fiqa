@@ -65,12 +65,18 @@ benchmark. ★ = chosen operating point.
 | 13 | BM25 no-stem (ablation) | 0.2819 | 0.2971 | 0.71 ms | 0.71 ms | 346 MB | ✓ |
 | 14 | Dense bge-small FP16 | 0.4803 | 0.4951 | ~80 ms | **52.13 ms** | 936 MB | **✗ latency** |
 | 15 | Hybrid α=0.3 + cross-encoder rerank top-50 | 0.4617 | 0.4506 | 2921 ms | **2134 ms** | 1212 MB | **✗ latency** |
+| 16 | Dense MiniLM-L6-v2 (alternative model) | 0.3474 | 0.3247 | — | 268 ms ‡ | 880 MB | ✗ quality |
 
 Rows 6–10 form the α-sweep (linear hybrid weight); 11–12 the candidate-pool
 sweep; 13 the BM25 tokenisation ablation; 14 dense quantisation; 15 the
-two-stage cross-encoder. Dense bge-base and HNSW are discussed in §5; I
-deliberately skipped running them once the smaller-model and exact-search
-results made the architectural call obvious.
+two-stage cross-encoder; 16 the alternate dense model. Dense bge-base and
+HNSW are discussed in §5; I deliberately skipped running them once the
+smaller-model and exact-search results made the architectural call obvious.
+
+‡ Row 16's latency is on a system with concurrent background load and is
+not directly comparable to row 2's; the quality gap (R@10 0.3474 vs 0.4799,
+-28%) is the load-bearing comparison and matches the published BEIR
+ordering. bge-small is the right call.
 
 ### Stratified Recall@10 (chosen config)
 

@@ -1,0 +1,164 @@
+{
+  "retriever": "hybrid_linear_a0.3_c100",
+  "selected": [
+    {
+      "qid": "3944",
+      "query": "Is 0% credit card utilization worse than 1-20% credit card utilization for any reason other than pure statistics?",
+      "n_tokens": 18,
+      "recall_10": 0.0,
+      "rr": 0.02702702702702703,
+      "best_gold_rank": 37,
+      "gold_ranks": {
+        "499483": 37,
+        "250571": 40,
+        "217804": 41,
+        "75300": 44,
+        "452121": 101,
+        "402441": 101,
+        "197526": 101,
+        "294828": 101
+      },
+      "top5": [
+        {
+          "rank": 1,
+          "doc_id": "477656",
+          "score": 0.7910885124044083,
+          "passage": "\"1 - yes, it's fine to pay in full and it helps your score. 2 - see chart above, it's calculated based on what the bill shows each month. 3 - answered by chart. 1-19% utilization is ideal. 0% is actually worse than 41..."
+        },
+        {
+          "rank": 2,
+          "doc_id": "511178",
+          "score": 0.7073412975846524,
+          "passage": "\"The conclusion that \"\"it's bad to have 0% utilization\"\" from the data you linked is misleading. When people have zero history, they also have zero utilization. The fact that generally people with zero utilization are..."
+        },
+        {
+          "rank": 3,
+          "doc_id": "252762",
+          "score": 0.706170980045282,
+          "passage": "\"First I want to be sure Op understands how \"\"Credit Utilization\"\" is scored as this confuses many folks here in the US. There is no \"\"reward\"\" for charging money or carrying balances, only penalty. If you have one cr..."
+        },
+        {
+          "rank": 4,
+          "doc_id": "114829",
+          "score": 0.6868876948308271,
+          "passage": "Well, you might take a minor hit to your credit score. This is snapshot of my credit utilization written for an article on my site. The point there was that zero card use actually dinged the score, but for you, going ..."
+        },
+        {
+          "rank": 5,
+          "doc_id": "406965",
+          "score": 0.5964444750342013,
+          "passage": "\"Dan's link (he deleted his answer, BTW) is fine, it showed the components of the score FICO offers. Each input has data behind it, a bell curve of the behaviors and risk of the person behind it. For example, we've di..."
+        }
+      ],
+      "gold_passages": {
+        "452121": "One rule of thumb is that having regular activity on at least three different revolving accounts will improve your score: I agree that it may not be a great idea to have too many open credit accounts (Trade Lines) rep...",
+        "217804": "The whole point of a credit report and, by extension, a credit score, is to demonstrate (and judge) your ability to repay borrowed funds. Everything stems from that goal; available credit, payment history, collections...",
+        "402441": "\"Credit Scores / Rates are based on sometimes simple and sometimes quite complex Statistical Models (Generalised Linear Models, Neural Networks, Regression and Classification Trees, Mixture Models, etc).This depends o...",
+        "197526": "\"you can relate everything on a credit report, and how things are calculated, to life scenarios. thats a 100% fact, and thats what people need to go by when designing their credit dicipline/diet. utilization: any kind...",
+        "294828": "\"Going off hearsay here. I believe your question is. \"\"Does not having a credit card lower your credit score\"\" If that is the question then in the UK at least the answer appears to be yes. Having a credit card makes y...",
+        "250571": "\"Having no utilization makes you an outlier, it's an unusual circumstance for most people, and the scoring model cannot make any predictions based on it. If you think of it from the underwriter's perspective, zero uti...",
+        "499483": "I too was very confused when I tried to be tricky and paid down my balance BEFORE the bill date. I thought this would be a great thing because it would show my utilization near zero percent. The opposite happen, it dr...",
+        "75300": "\"This question has been absolutely perplexing to me. It has spawned a few heated debates amongst fellow colleagues and friends. My laymen understanding has provided me with what I believe to be a simple answer to the ..."
+      }
+    },
+    {
+      "qid": "1653",
+      "query": "FSA when a retirement agreement has been put into place",
+      "n_tokens": 10,
+      "recall_10": 0.5,
+      "rr": 0.1,
+      "best_gold_rank": 10,
+      "gold_ranks": {
+        "546678": 10,
+        "591785": 18
+      },
+      "top5": [
+        {
+          "rank": 1,
+          "doc_id": "336686",
+          "score": 0.8915271649217373,
+          "passage": "\"The interesting thing about an FSA is that you have access to your total annual election immediately. After electing to put $200 per month toward your FSA, you can go have a $1,500 surgery on January 3rd and pay with..."
+        },
+        {
+          "rank": 2,
+          "doc_id": "139998",
+          "score": 0.7890019616249019,
+          "passage": "\"This is an unfortunate situation for you. You have zero chance at your question number 1, if someone was going to bend this rule for you it would have happened already. The answer to question number 2 is pursue solut..."
+        },
+        {
+          "rank": 3,
+          "doc_id": "217748",
+          "score": 0.7571318316821994,
+          "passage": "Edit: Let's forget about Wikipedia. From the horse's mouth: The cafeteria plan rules require that a health FSA provide uniform coverage throughout the coverage period (which is the period when the employee is covered ..."
+        },
+        {
+          "rank": 4,
+          "doc_id": "26431",
+          "score": 0.7017311195409541,
+          "passage": "\"The FSA, in contrast to the HSA, is not an \"\"account\"\" that you put money in. FSA stands for \"\"Flexible Spending Arrangement,\"\" not \"\"Account.\"\" Technically, it is a defined-benefit plan. Here is the difference: With..."
+        },
+        {
+          "rank": 5,
+          "doc_id": "410459",
+          "score": 0.6881129696767389,
+          "passage": "\"Some of this may depend on how your employer chose to deal with your notice period. Most employers employ you for the duration (which means you'd be covered for March on your insurance). They could 'send you home' bu..."
+        }
+      ],
+      "gold_passages": {
+        "546678": "While you have found a way to possibly gain $1275 in tax free income, you are also risking $1275 if you end up not using the money you contributed. You will have to find a way to have that much in medical expenses by ...",
+        "591785": "There's no reason for the employer not to deduct the whole amount before you leave. The FSA salary deduction has to be periodical, but it doesn't have to be calculated over a year. It just means that an equal amount w..."
+      }
+    },
+    {
+      "qid": "4709",
+      "query": "Corporate Finance",
+      "n_tokens": 2,
+      "recall_10": 0.0,
+      "rr": 0.0,
+      "best_gold_rank": 101,
+      "gold_ranks": {
+        "432972": 101,
+        "297385": 101
+      },
+      "top5": [
+        {
+          "rank": 1,
+          "doc_id": "496429",
+          "score": 0.9884227555224505,
+          "passage": "Does anyone here have a source to find free PDFs of books related to finance, specifically corporate finance? I would like to truly learn about the subject but all the books I've found so far are too expensive for me ..."
+        },
+        {
+          "rank": 2,
+          "doc_id": "310151",
+          "score": 0.7853854255193448,
+          "passage": "Not really in corporate finance, but I can see this being use to academics if it's good. As you mention, professionals usually have access to Bloomberg terminals and other data tools which kind of obsolete a third par..."
+        },
+        {
+          "rank": 3,
+          "doc_id": "546841",
+          "score": 0.7774214681706122,
+          "passage": "\"https://www.wallstreetoasis.com/forums/corporate-strategy-vs-corporate-development https://www.mergersandinquisitions.com/corporate-finance-jobs/ https://www.mergersandinquisitions.com/day-in-life-corporate-finance-a..."
+        },
+        {
+          "rank": 4,
+          "doc_id": "104448",
+          "score": 0.6092587037511463,
+          "passage": "Since I got downvoted for poking fun at &gt; I've come to realize I don't really enjoy the engineering aspects of my job nor the industry, but I enjoy corporate culture. Here's some info for those actually interested:..."
+        },
+        {
+          "rank": 5,
+          "doc_id": "38560",
+          "score": 0.6081600689270761,
+          "passage": "You're really confused. You need to go back to finance 101 about the concept of corporation and shareholders This is too much to take apart (i.e.: contribution is not a loan, and can't be called. Shareholders are not ..."
+        }
+      ],
+      "gold_passages": {
+        "432972": "If it's raising $25 million with a debt to equity ratio of 50% then it's raising $8.33 million of debt and $16.67 million of equity. You've priced it as if it were raising $25 million of debt and $25 million of equity...",
+        "297385": "Your company wants to raise $25,000,000 for a new project, but flotation costs are incurred by issuing securities (underwriting, legal fees, etc) First you must determine how much of the $25,000,000 is going to be deb..."
+      }
+    }
+  ],
+  "n_misses": 161,
+  "n_deep_rank": 55,
+  "n_short": 13
+}

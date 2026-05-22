@@ -15,22 +15,33 @@ from pathlib import Path
 
 import click
 
-from src.config import ARTIFACTS_DIR, DEFAULT_TOP_K
-from src.data_loader import load_fiqa
-from src.index.build import build_bm25
+from src.config import ARTIFACTS_DIR, DEFAULT_TOP_K, DENSE_MODEL
+from src.data_loader import FiqaDataset, load_fiqa
+from src.index.build import build_bm25, build_dense
 from src.retrieval.base import Retriever
 from src.retrieval.bm25 import BM25Retriever
+from src.retrieval.dense import DenseRetriever, _embedding_cache_path
 
 
-def _load_or_build_bm25(stem: bool = True) -> Retriever:
+def _load_or_build_bm25(dataset: FiqaDataset, stem: bool = True) -> Retriever:
     name = "bm25" if stem else "bm25_no_stem"
     artifact_dir = ARTIFACTS_DIR / name
-    dataset = load_fiqa()
     if artifact_dir.exists():
         retriever = BM25Retriever(doc_ids=dataset.doc_ids, stem=stem)
         retriever.load(artifact_dir)
         return retriever
     return build_bm25(dataset, stem=stem)
+
+
+def _load_or_build_dense(dataset: FiqaDataset) -> Retriever:
+    cache = _embedding_cache_path(DENSE_MODEL, dataset.corpus_hash, "fp32")
+    if cache.exists():
+        retriever = DenseRetriever(
+            doc_ids=dataset.doc_ids, corpus_hash=dataset.corpus_hash
+        )
+        retriever.load()
+        return retriever
+    return build_dense(dataset)
 
 
 @click.command()
@@ -45,14 +56,16 @@ def _load_or_build_bm25(stem: bool = True) -> Retriever:
 def main(query: str, top_k: int, retriever: str) -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 
+    dataset = load_fiqa()
     if retriever == "bm25":
-        ret = _load_or_build_bm25()
+        ret = _load_or_build_bm25(dataset)
+    elif retriever == "dense":
+        ret = _load_or_build_dense(dataset)
     else:
         click.echo(f"retriever={retriever} not yet wired into CLI", err=True)
         sys.exit(2)
 
     results = ret.search(query, top_k)
-    dataset = load_fiqa()
     for rank, hit in enumerate(results, start=1):
         passage = dataset.corpus.get(hit.doc_id, "")[:200]
         click.echo(f"{rank:>3}. score={hit.score:>8.4f}  {hit.doc_id}  {passage}")

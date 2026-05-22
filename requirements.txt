@@ -1,5 +1,6 @@
 # Core retrieval
 bm25s==0.2.7
+PyStemmer==2.2.0.3
 sentence-transformers==3.3.1
 torch==2.5.1
 numpy==1.26.4
